@@ -113,7 +113,7 @@ new p5(function(p){
     if(!startMs) startMs=p.millis();
 
     const elapsed=(p.millis()-startMs)/1000;
-    const TOTAL=30, SPLIT=16, FADE=27;
+    const TOTAL=86400, SPLIT=46080, FADE=77760; // 24h, 16h, 21.6h in seconds
     T=Math.min(1,elapsed/TOTAL);
 
     const raw=elapsed<SPLIT?0:Math.min(1,(elapsed-SPLIT)/(FADE-SPLIT));
@@ -166,7 +166,7 @@ new p5(function(p){
 
     // title text
     if(fade>=1){
-      const ta2=Math.min(255,Math.round((elapsed-TOTAL)/1.5*255));
+      const ta2=Math.min(255,Math.round((elapsed-TOTAL)/5400*255)); // fade in over 1.5h
       p.push();
       p.textFont('Arial,Helvetica,sans-serif');
       p.textAlign(p.LEFT,p.BOTTOM);
@@ -181,7 +181,7 @@ new p5(function(p){
       p.pop();
     }
 
-    if(elapsed>=TOTAL+3){ done=true; p.noLoop(); }
+    if(elapsed>=TOTAL+10800){ done=true; p.noLoop(); } // stop 3h after fade
   };
 });
 
